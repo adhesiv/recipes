@@ -1,0 +1,163 @@
+/* Extra Mobile Optimizations */
+
+/* Larger tap targets for mobile */
+.md-nav__link {
+    padding: 12px 16px;
+    min-height: 48px;
+}
+
+/* Bigger search box on mobile */
+@media (max-width: 768px) {
+    .md-search__input {
+        font-size: 18px;
+        padding: 12px 16px;
+    }
+}
+
+/* Recipe cards */
+.recipe-card {
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+    background: var(--md-code-bg-color);
+}
+
+.recipe-card h3 {
+    margin-top: 0;
+}
+
+/* Info boxes - more prominent */
+.admonition.info {
+    border-left: 4px solid var(--md-primary-fg-color);
+}
+
+/* Step collapsible sections */
+.admonition.note {
+    cursor: pointer;
+}
+
+/* Ingredient checkboxes - bigger on mobile */
+@media (max-width: 768px) {
+    input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        margin-right: 12px;
+    }
+    
+    .task-list-item {
+        font-size: 18px;
+        line-height: 1.8;
+        padding: 8px 0;
+    }
+}
+
+/* Home screen link styling */
+.md-content a {
+    font-weight: 500;
+}
+
+/* Large call-to-action buttons */
+.cta-button {
+    display: inline-block;
+    padding: 16px 32px;
+    background: var(--md-primary-fg-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 12px 8px;
+    text-align: center;
+}
+
+.cta-button:hover {
+    opacity: 0.9;
+}
+
+/* Recipe metadata (time, cost, etc) */
+.recipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 16px 0;
+    font-size: 16px;
+}
+
+.recipe-meta span {
+    background: var(--md-code-bg-color);
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+/* Quick stats on homepage */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    background: var(--md-code-bg-color);
+    border-radius: 8px;
+}
+
+.stat-card .number {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--md-primary-fg-color);
+}
+
+.stat-card .label {
+    font-size: 14px;
+    color: var(--md-default-fg-color--light);
+    margin-top: 8px;
+}
+
+/* Better spacing for lists */
+ul li, ol li {
+    margin: 8px 0;
+}
+
+/* Emoji consistency */
+.md-content {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Print styles */
+@media print {
+    .md-header, .md-tabs, .md-sidebar, .cooking-mode-toggle {
+        display: none !important;
+    }
+    
+    .md-content {
+        margin: 0;
+    }
+    
+    .admonition {
+        page-break-inside: avoid;
+    }
+}
+
+/* Accessibility - high contrast mode */
+@media (prefers-contrast: high) {
+    .md-content {
+        font-weight: 500;
+    }
+    
+    a {
+        text-decoration: underline;
+    }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,265 @@
+/* Cooking Mode Styles - Kitchen-Optimized Interface */
+
+/* Cooking Mode Toggle Button */
+.cooking-mode-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 16px 24px;
+    background: var(--md-primary-fg-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.cooking-mode-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+/* Cooking Mode Container */
+.cooking-mode-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cooking-mode-container.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header in Cooking Mode */
+.cooking-mode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.cooking-mode-header h1 {
+    font-size: 24px;
+    margin: 0;
+    color: #333;
+}
+
+.cooking-mode-exit {
+    padding: 12px 20px;
+    background: #666;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Progress Bar */
+.cooking-mode-progress {
+    margin-bottom: 20px;
+}
+
+.cooking-mode-progress-text {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.cooking-mode-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cooking-mode-progress-fill {
+    height: 100%;
+    background: var(--md-primary-fg-color);
+    transition: width 0.3s ease;
+}
+
+/* Step Card */
+.cooking-mode-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    min-height: 300px;
+}
+
+.cooking-mode-step-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--md-primary-fg-color);
+    margin-bottom: 16px;
+}
+
+.cooking-mode-step-content {
+    font-size: 28px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.cooking-mode-step-equipment {
+    font-size: 16px;
+    color: #666;
+    font-style: italic;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+}
+
+/* Navigation Buttons */
+.cooking-mode-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.cooking-mode-nav button {
+    flex: 1;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cooking-mode-prev {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.cooking-mode-next {
+    background: var(--md-primary-fg-color);
+    color: white;
+}
+
+.cooking-mode-nav button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cooking-mode-nav button:not(:disabled):active {
+    transform: scale(0.95);
+}
+
+/* Voice Control Button */
+.cooking-mode-voice {
+    background: #4CAF50;
+    color: white;
+}
+
+.cooking-mode-voice.listening {
+    background: #f44336;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Timer Button */
+.cooking-mode-timer {
+    background: #2196F3;
+    color: white;
+}
+
+/* Ingredients List in Cooking Mode */
+.cooking-mode-ingredients {
+    margin: 20px 0;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid var(--md-primary-fg-color);
+}
+
+.cooking-mode-ingredients h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: var(--md-primary-fg-color);
+}
+
+.cooking-mode-ingredients ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cooking-mode-ingredients li {
+    padding: 8px 0;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.cooking-mode-ingredients li:last-child {
+    border-bottom: none;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .cooking-mode-step-content {
+        font-size: 24px;
+    }
+    
+    .cooking-mode-nav button {
+        padding: 16px;
+        font-size: 18px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .cooking-mode-container {
+        background: #1e1e1e;
+        color: #e0e0e0;
+    }
+    
+    .cooking-mode-step {
+        background: #2a2a2a;
+    }
+    
+    .cooking-mode-step-content {
+        color: #e0e0e0;
+    }
+    
+    .cooking-mode-header h1 {
+        color: #e0e0e0;
+    }
+    
+    .cooking-mode-prev {
+        background: #3a3a3a;
+        color: #e0e0e0;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .cooking-mode-container,
+    .cooking-mode-toggle {
+        display: none !important;
+    }
+}
