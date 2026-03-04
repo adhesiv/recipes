@@ -1,0 +1,52 @@
+name: Deploy Recipe Site
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily at 3 AM UTC (sync recipes from Notion)
+    - cron: '0 3 * * *'
+  workflow_dispatch:  # Manual trigger
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install mkdocs-material notion-client requests
+      
+      - name: Sync recipes from Notion
+        run: |
+          python3 sync_recipes.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      
+      - name: Build MkDocs site
+        run: |
+          mkdocs build --clean
+      
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_message: 'Deploy recipes - ${{ github.event.head_commit.message }}'

@@ -1,0 +1,92 @@
+site_name: Family Recipe Kitchen
+site_description: Mobile-optimized recipe collection with cooking mode
+site_url: https://adhesiv.github.io/recipes/
+repo_url: https://github.com/adhesiv/recipes
+repo_name: adhesiv/recipes
+
+theme:
+  name: material
+  palette:
+    # Light mode (default for kitchen)
+    - scheme: default
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  
+  features:
+    - navigation.instant  # Fast page loads
+    - navigation.tracking # URL updates
+    - navigation.tabs     # Top-level tabs
+    - navigation.sections # Expandable sections
+    - navigation.indexes  # Section index pages
+    - navigation.top      # Back to top button
+    - search.suggest      # Search suggestions
+    - search.highlight    # Highlight search terms
+    - content.code.copy   # Copy button for code blocks
+  
+  font:
+    text: Roboto
+    code: Roboto Mono
+  
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/cooking-mode.css
+
+extra_javascript:
+  - javascripts/cooking-mode.js
+  - javascripts/voice-control.js
+
+plugins:
+  - search
+  - tags
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Browse Recipes:
+    - By Cuisine:
+      - Chinese: recipes/chinese/index.md
+      - Thai: recipes/thai/index.md
+      - Indian: recipes/indian/index.md
+      - Mexican: recipes/mexican/index.md
+      - Japanese: recipes/japanese/index.md
+      - Vietnamese: recipes/vietnamese/index.md
+      - American: recipes/american/index.md
+      - Greek: recipes/greek/index.md
+      - Mediterranean: recipes/mediterranean/index.md
+    - Quick Meals (<30 min): recipes/quick/index.md
+    - Soccer Nights: recipes/soccer-night/index.md
+    - Leftover Friendly: recipes/leftovers/index.md
+  - This Week: this-week.md
+  - About: about.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/adhesiv/recipes
