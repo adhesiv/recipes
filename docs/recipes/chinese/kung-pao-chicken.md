@@ -37,7 +37,22 @@
 ## Steps
 
 ??? note "Step 1"
-    Start rice in Zojirushi. 2. Mix soy, vinegar, hoisin, cornstarch, sugar for sauce. 3. Heat wok high, cook chicken 5 min, remove. 4. Stir-fry peppers, chilies, garlic, ginger 2 min. 5. Add chicken back, pour sauce, toss until thickened. 6. Stir in peanuts. Serve over rice with green onions.
+    Start rice in Zojirushi.
+
+??? note "Step 2"
+    Mix soy, vinegar, hoisin, cornstarch, sugar for sauce.
+
+??? note "Step 3"
+    Heat wok high, cook chicken 5 min, remove.
+
+??? note "Step 4"
+    Stir-fry peppers, chilies, garlic, ginger 2 min.
+
+??? note "Step 5"
+    Add chicken back, pour sauce, toss until thickened.
+
+??? note "Step 6"
+    Stir in peanuts. Serve over rice with green onions.
 
 ## Source
 
@@ -45,6 +60,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

@@ -33,7 +33,19 @@
 ## Steps
 
 ??? note "Step 1"
-    Start rice in Zojirushi. 2. Season chicken with salt/pepper. 3. Dredge in flour, egg, panko. 4. Fry in 1/2 inch oil 3-4 min per side until golden. 5. Slice, serve over rice with tonkatsu sauce and cabbage. Teen involvement: breading station.
+    Start rice in Zojirushi.
+
+??? note "Step 2"
+    Season chicken with salt/pepper.
+
+??? note "Step 3"
+    Dredge in flour, egg, panko.
+
+??? note "Step 4"
+    Fry in 1/2 inch oil 3-4 min per side until golden.
+
+??? note "Step 5"
+    Slice, serve over rice with tonkatsu sauce and cabbage. Teen involvement: breading station.
 
 ## Source
 
@@ -41,6 +53,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

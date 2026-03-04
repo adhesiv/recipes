@@ -37,7 +37,16 @@
 ## Steps
 
 ??? note "Step 1"
-    Add all ingredients to slow cooker. 2. Cook low 6-8 hours or high 3-4 hours. 3. Stir, mash slightly if desired. 4. Serve over basmati rice with naan and cilantro. Very budget-friendly, freezes well.
+    Add all ingredients to slow cooker.
+
+??? note "Step 2"
+    Cook low 6-8 hours or high 3-4 hours.
+
+??? note "Step 3"
+    Stir, mash slightly if desired.
+
+??? note "Step 4"
+    Serve over basmati rice with naan and cilantro. Very budget-friendly, freezes well.
 
 ## Source
 
@@ -45,6 +54,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

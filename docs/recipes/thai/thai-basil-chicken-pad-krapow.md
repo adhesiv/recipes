@@ -33,7 +33,22 @@
 ## Steps
 
 ??? note "Step 1"
-    Start rice in Zojirushi. 2. Heat wok/pan high heat, cook garlic and chilies 30 sec. 3. Add chicken, break up, cook 5-7 min. 4. Add sauces and sugar, stir 2 min. 5. Remove from heat, stir in basil. 6. Serve over jasmine rice with fried egg on top.
+    Start rice in Zojirushi.
+
+??? note "Step 2"
+    Heat wok/pan high heat, cook garlic and chilies 30 sec.
+
+??? note "Step 3"
+    Add chicken, break up, cook 5-7 min.
+
+??? note "Step 4"
+    Add sauces and sugar, stir 2 min.
+
+??? note "Step 5"
+    Remove from heat, stir in basil.
+
+??? note "Step 6"
+    Serve over jasmine rice with fried egg on top.
 
 ## Source
 
@@ -41,6 +56,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

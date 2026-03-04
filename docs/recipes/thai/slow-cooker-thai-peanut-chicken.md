@@ -35,7 +35,19 @@
 ## Steps
 
 ??? note "Step 1"
-    Mix peanut butter, soy sauce, lime, sugar, garlic, ginger, coconut milk in slow cooker. 2. Add chicken, coat well. 3. Cook low 6-8 hours or high 3-4 hours. 4. Shred chicken, stir back into sauce. 5. Serve over jasmine rice with peanuts, cilantro, lime. Start morning of soccer practice, ready for dinner.
+    Mix peanut butter, soy sauce, lime, sugar, garlic, ginger, coconut milk in slow cooker.
+
+??? note "Step 2"
+    Add chicken, coat well.
+
+??? note "Step 3"
+    Cook low 6-8 hours or high 3-4 hours.
+
+??? note "Step 4"
+    Shred chicken, stir back into sauce.
+
+??? note "Step 5"
+    Serve over jasmine rice with peanuts, cilantro, lime. Start morning of soccer practice, ready for dinner.
 
 ## Source
 
@@ -43,6 +55,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

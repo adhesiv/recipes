@@ -33,7 +33,16 @@
 ## Steps
 
 ??? note "Step 1"
-    Season pork with spices. 2. Pressure cook with onion, garlic, orange juice, broth for 40 min. 3. Shred meat, crisp under broiler 5 min. 4. Serve in tacos, burritos, or bowls. Makes great leftovers for 2-3 meals.
+    Season pork with spices.
+
+??? note "Step 2"
+    Pressure cook with onion, garlic, orange juice, broth for 40 min.
+
+??? note "Step 3"
+    Shred meat, crisp under broiler 5 min.
+
+??? note "Step 4"
+    Serve in tacos, burritos, or bowls. Makes great leftovers for 2-3 meals.
 
 ## Source
 
@@ -41,6 +50,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

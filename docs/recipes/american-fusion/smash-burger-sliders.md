@@ -32,7 +32,22 @@
 ## Steps
 
 ??? note "Step 1"
-    Heat griddle to high. 2. Form 16 loose balls (2 oz each). 3. Smash hard onto griddle, season, cook 2 min. 4. Flip, add cheese, cook 1 min. 5. Toast buns on griddle. 6. Assemble: sauce, patty, onions, pickles, lettuce, tomato. Kids love helping assemble.
+    Heat griddle to high.
+
+??? note "Step 2"
+    Form 16 loose balls (2 oz each).
+
+??? note "Step 3"
+    Smash hard onto griddle, season, cook 2 min.
+
+??? note "Step 4"
+    Flip, add cheese, cook 1 min.
+
+??? note "Step 5"
+    Toast buns on griddle.
+
+??? note "Step 6"
+    Assemble: sauce, patty, onions, pickles, lettuce, tomato. Kids love helping assemble.
 
 ## Source
 
@@ -40,6 +55,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

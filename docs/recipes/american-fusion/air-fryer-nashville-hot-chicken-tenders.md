@@ -35,7 +35,22 @@
 ## Steps
 
 ??? note "Step 1"
-    Marinate chicken in buttermilk 30 min. 2. Mix flour and spices. 3. Dredge chicken, spray with oil. 4. Air fry 400°F for 12-15 min, flipping halfway. 5. Mix butter, hot sauce, sugar for Nashville sauce. 6. Toss tenders in sauce (or serve on side for kids). Serve on white bread with pickles.
+    Marinate chicken in buttermilk 30 min.
+
+??? note "Step 2"
+    Mix flour and spices.
+
+??? note "Step 3"
+    Dredge chicken, spray with oil.
+
+??? note "Step 4"
+    Air fry 400°F for 12-15 min, flipping halfway.
+
+??? note "Step 5"
+    Mix butter, hot sauce, sugar for Nashville sauce.
+
+??? note "Step 6"
+    Toss tenders in sauce (or serve on side for kids). Serve on white bread with pickles.
 
 ## Source
 
@@ -43,6 +58,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

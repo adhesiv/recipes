@@ -38,7 +38,25 @@
 ## Steps
 
 ??? note "Step 1"
-    Marinate chicken in yogurt, lemon, spices 30 min (or overnight). 2. Start rice in Zojirushi. 3. Melt butter, sauté onion until soft. 4. Add garlic, ginger, cook 1 min. 5. Add tomatoes, simmer 10 min. 6. Add chicken with marinade, simmer 15 min. 7. Stir in cream, simmer 5 min. Serve with rice and naan.
+    Marinate chicken in yogurt, lemon, spices 30 min (or overnight).
+
+??? note "Step 2"
+    Start rice in Zojirushi.
+
+??? note "Step 3"
+    Melt butter, sauté onion until soft.
+
+??? note "Step 4"
+    Add garlic, ginger, cook 1 min.
+
+??? note "Step 5"
+    Add tomatoes, simmer 10 min.
+
+??? note "Step 6"
+    Add chicken with marinade, simmer 15 min.
+
+??? note "Step 7"
+    Stir in cream, simmer 5 min. Serve with rice and naan.
 
 ## Source
 
@@ -46,6 +64,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

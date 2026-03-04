@@ -115,25 +115,39 @@ def format_recipe_markdown(recipe_data):
     # Instructions/Steps
     md += "## Steps\n\n"
     
-    # Try to parse instructions into steps
-    # Look for numbered steps or split by periods/newlines
-    instruction_lines = instructions.split('\n')
-    step_num = 1
+    # Parse instructions into steps
+    # Handle multiple formats:
+    # - "1. xxx 2. xxx 3. xxx" (all in one line)
+    # - "1. xxx\n2. xxx\n3. xxx" (newline-separated)
+    # - Paragraphs (split into separate steps)
     
-    for line in instruction_lines:
-        line = line.strip()
-        if not line:
-            continue
+    import re
+    
+    # Try to split on numbered steps (1., 2., etc.)
+    step_pattern = r'(\d+)\.\s+'
+    parts = re.split(step_pattern, instructions)
+    
+    # If we found numbered steps
+    if len(parts) > 2:
+        # parts will be ['', '1', 'text', '2', 'text', ...]
+        step_num = 1
+        for i in range(1, len(parts), 2):
+            if i + 1 < len(parts):
+                step_text = parts[i + 1].strip()
+                if step_text:
+                    md += f'??? note "Step {step_num}"\n'
+                    md += f'    {step_text}\n\n'
+                    step_num += 1
+    else:
+        # No numbered steps found, split by newlines
+        instruction_lines = instructions.split('\n')
+        step_num = 1
         
-        # Check if line starts with a number
-        if line[0].isdigit() and (line[1] == '.' or line[1] == ')'):
-            # Already numbered
-            step_text = line.split('.', 1)[1].strip() if '.' in line else line.split(')', 1)[1].strip()
-            md += f'??? note "Step {step_num}"\n'
-            md += f'    {step_text}\n\n'
-            step_num += 1
-        else:
-            # Create step from line
+        for line in instruction_lines:
+            line = line.strip()
+            if not line:
+                continue
+            
             md += f'??? note "Step {step_num}"\n'
             md += f'    {line}\n\n'
             step_num += 1

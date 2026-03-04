@@ -38,7 +38,19 @@
 ## Steps
 
 ??? note "Step 1"
-    Marinate chicken in oil, lemon, garlic, oregano 30 min. 2. Make tzatziki: mix yogurt, cucumber (squeezed dry), garlic, lemon, dill. 3. Thread chicken on skewers (or cook loose). 4. Grill/pan-sear 5-7 min per side. 5. Serve in pita with tzatziki, tomatoes, onion, feta.
+    Marinate chicken in oil, lemon, garlic, oregano 30 min.
+
+??? note "Step 2"
+    Make tzatziki: mix yogurt, cucumber (squeezed dry), garlic, lemon, dill.
+
+??? note "Step 3"
+    Thread chicken on skewers (or cook loose).
+
+??? note "Step 4"
+    Grill/pan-sear 5-7 min per side.
+
+??? note "Step 5"
+    Serve in pita with tzatziki, tomatoes, onion, feta.
 
 ## Source
 
@@ -46,6 +58,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

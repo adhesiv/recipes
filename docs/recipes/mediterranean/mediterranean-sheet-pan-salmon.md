@@ -35,7 +35,19 @@
 ## Steps
 
 ??? note "Step 1"
-    Preheat oven 425°F. 2. Arrange salmon, tomatoes, onion, olives, lemon on sheet pan. 3. Drizzle with oil, garlic, oregano, salt, pepper. 4. Bake 15-18 min until salmon is cooked. 5. Top with feta and parsley. Serve with rice or couscous.
+    Preheat oven 425°F.
+
+??? note "Step 2"
+    Arrange salmon, tomatoes, onion, olives, lemon on sheet pan.
+
+??? note "Step 3"
+    Drizzle with oil, garlic, oregano, salt, pepper.
+
+??? note "Step 4"
+    Bake 15-18 min until salmon is cooked.
+
+??? note "Step 5"
+    Top with feta and parsley. Serve with rice or couscous.
 
 ## Source
 
@@ -43,6 +55,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>

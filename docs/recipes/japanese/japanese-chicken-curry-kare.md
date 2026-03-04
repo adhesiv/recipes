@@ -32,7 +32,25 @@
 ## Steps
 
 ??? note "Step 1"
-    Start rice in Zojirushi. 2. Brown chicken in oil, remove. 3. Sauté onions until soft. 4. Add potatoes, optional carrots (or more potatoes for kids), water. 5. Simmer 15 min until veggies tender. 6. Add chicken back, break up curry roux, stir until dissolved. 7. Simmer 5-10 min until thick. Serve over rice. Scales to 1.5x, freezes well.
+    Start rice in Zojirushi.
+
+??? note "Step 2"
+    Brown chicken in oil, remove.
+
+??? note "Step 3"
+    Sauté onions until soft.
+
+??? note "Step 4"
+    Add potatoes, optional carrots (or more potatoes for kids), water.
+
+??? note "Step 5"
+    Simmer 15 min until veggies tender.
+
+??? note "Step 6"
+    Add chicken back, break up curry roux, stir until dissolved.
+
+??? note "Step 7"
+    Simmer 5-10 min until thick. Serve over rice. Scales to 1.5x, freezes well.
 
 ## Source
 
@@ -40,6 +58,6 @@
 
 ---
 
-*Last synced: 2026-03-04 16:08 UTC*
+*Last synced: 2026-03-04 16:18 UTC*
 
 <button class="cooking-mode-toggle" onclick="window.cookingMode.enter()">👨‍🍳 Start Cooking Mode</button>
