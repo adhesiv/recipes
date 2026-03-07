@@ -13,13 +13,30 @@ class CookingMode {
     }
 
     init() {
+        // Wait for page to fully load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.setup());
+        } else {
+            this.setup();
+        }
+    }
+
+    setup() {
         // Only initialize on recipe pages
-        if (!this.isRecipePage()) return;
+        if (!this.isRecipePage()) {
+            console.log('❌ Not a recipe page');
+            return;
+        }
 
         // Extract steps from the page
         this.extractSteps();
         
-        if (this.steps.length === 0) return;
+        console.log(`✅ Found ${this.steps.length} steps`);
+        
+        if (this.steps.length === 0) {
+            console.log('❌ No steps found - cooking mode disabled');
+            return;
+        }
 
         // Add cooking mode button
         this.addToggleButton();
@@ -41,65 +58,120 @@ class CookingMode {
     }
 
     isRecipePage() {
-        // Check if this is a recipe page (has steps or instructions)
-        return document.querySelector('.recipe-steps') !== null ||
-               document.querySelector('[id^="step-"]') !== null ||
-               document.querySelectorAll('.admonition').length > 0;
+        // Check if this page has a "Steps" or "Instructions" section
+        const headings = Array.from(document.querySelectorAll('h2, h3'));
+        return headings.some(h => h.textContent.match(/steps|instructions|directions/i));
     }
 
     extractSteps() {
-        // Method 1: Look for numbered steps in admonitions (??? note "Step X:")
-        const admonitions = document.querySelectorAll('.admonition');
+        console.log('🔍 Extracting steps...');
         
-        admonitions.forEach((adm) => {
-            const title = adm.querySelector('.admonition-title');
-            const content = adm.querySelector('.admonition-content') || adm;
-            
-            if (title && title.textContent.match(/step\s+\d+/i)) {
-                this.steps.push({
-                    title: title.textContent,
-                    content: content.innerHTML,
-                    element: adm
-                });
-            }
-        });
+        // Find the "Steps" heading
+        const headings = Array.from(document.querySelectorAll('h2, h3'));
+        const stepsHeading = headings.find(h => 
+            h.textContent.match(/^steps$/i)
+        );
+        
+        if (!stepsHeading) {
+            console.log('❌ No "Steps" heading found');
+            return;
+        }
 
-        // Method 2: Look for ordered list items under "Steps" or "Instructions" heading
-        if (this.steps.length === 0) {
-            const headings = Array.from(document.querySelectorAll('h2, h3'));
-            const stepsHeading = headings.find(h => 
-                h.textContent.match(/steps|instructions|directions/i)
-            );
-            
-            if (stepsHeading) {
-                let nextElement = stepsHeading.nextElementSibling;
-                while (nextElement && !nextElement.matches('h1, h2, h3')) {
-                    if (nextElement.matches('ol')) {
-                        const items = nextElement.querySelectorAll('li');
-                        items.forEach((li, idx) => {
-                            this.steps.push({
-                                title: `Step ${idx + 1}`,
-                                content: li.innerHTML,
-                                element: li
-                            });
-                        });
-                        break;
-                    }
-                    nextElement = nextElement.nextElementSibling;
+        console.log('✅ Found Steps heading:', stepsHeading.textContent);
+
+        // MkDocs Material renders ??? note as <details class="note">
+        // Look for all <details> elements after the Steps heading
+        let nextElement = stepsHeading.nextElementSibling;
+        let stepCount = 0;
+        
+        while (nextElement && !nextElement.matches('h1, h2, h3')) {
+            // Check if it's a details/summary element (MkDocs collapsible)
+            if (nextElement.matches('details.note, details.admonition')) {
+                const summary = nextElement.querySelector('summary');
+                const content = nextElement.querySelector('p, div') || nextElement;
+                
+                if (summary) {
+                    stepCount++;
+                    const stepTitle = summary.textContent.trim();
+                    const stepContent = this.extractContent(content);
+                    
+                    console.log(`  Step ${stepCount}: ${stepTitle.substring(0, 30)}...`);
+                    
+                    this.steps.push({
+                        title: stepTitle,
+                        content: stepContent,
+                        element: nextElement
+                    });
                 }
             }
+            // Check for regular admonition divs (fallback)
+            else if (nextElement.matches('.admonition')) {
+                const title = nextElement.querySelector('.admonition-title');
+                const contentEl = nextElement.querySelector('.admonition-content, p');
+                
+                if (title && title.textContent.match(/step\s+\d+/i)) {
+                    stepCount++;
+                    const stepContent = this.extractContent(contentEl || nextElement);
+                    
+                    console.log(`  Step ${stepCount}: ${title.textContent.substring(0, 30)}...`);
+                    
+                    this.steps.push({
+                        title: title.textContent,
+                        content: stepContent,
+                        element: nextElement
+                    });
+                }
+            }
+            
+            nextElement = nextElement.nextElementSibling;
         }
+
+        console.log(`✅ Total steps extracted: ${this.steps.length}`);
+    }
+
+    extractContent(element) {
+        if (!element) return '';
+        
+        // Clone the element to avoid modifying the original
+        const clone = element.cloneNode(true);
+        
+        // Remove the summary if it exists (we already have the title)
+        const summary = clone.querySelector('summary');
+        if (summary) summary.remove();
+        
+        // Get the HTML content
+        let content = clone.innerHTML || clone.textContent;
+        
+        // Clean up excessive whitespace
+        content = content.trim();
+        
+        return content;
     }
 
     addToggleButton() {
+        // Remove existing button if any
+        const existing = document.querySelector('.cooking-mode-toggle');
+        if (existing) existing.remove();
+
         const button = document.createElement('button');
         button.className = 'cooking-mode-toggle';
-        button.innerHTML = '👨‍🍳 Start Cooking';
+        button.innerHTML = '👨‍🍳 Start Cooking Mode';
         button.onclick = () => this.enter();
-        document.body.appendChild(button);
+        
+        // Insert after the recipe title or at top of main content
+        const main = document.querySelector('main .md-content');
+        if (main) {
+            main.insertBefore(button, main.firstChild);
+        } else {
+            document.body.appendChild(button);
+        }
+        
+        console.log('✅ Cooking mode button added');
     }
 
     async enter() {
+        console.log('🍳 Entering cooking mode...');
+        
         // Create cooking mode container
         this.container = document.createElement('div');
         this.container.className = 'cooking-mode-container';
@@ -111,6 +183,9 @@ class CookingMode {
             this.container.classList.add('active');
         }, 10);
 
+        // Reset to first step
+        this.currentStep = 0;
+
         // Render first step
         this.renderStep();
 
@@ -121,22 +196,45 @@ class CookingMode {
         await this.requestWakeLock();
 
         // Hide main content
-        document.querySelector('main')?.setAttribute('style', 'display: none');
+        const main = document.querySelector('main');
+        const header = document.querySelector('.md-header');
+        const sidebar = document.querySelector('.md-sidebar');
+        
+        if (main) main.style.display = 'none';
+        if (header) header.style.display = 'none';
+        if (sidebar) sidebar.style.display = 'none';
+        
+        console.log('✅ Cooking mode active');
     }
 
     exit() {
+        console.log('🚪 Exiting cooking mode...');
+        
         if (!this.container) return;
 
         // Release wake lock
         this.releaseWakeLock();
 
         // Remove container
-        this.container.remove();
-        this.container = null;
+        this.container.classList.remove('active');
+        setTimeout(() => {
+            this.container.remove();
+            this.container = null;
+        }, 300);
+
+        // Reset step
         this.currentStep = 0;
 
         // Show main content
-        document.querySelector('main')?.removeAttribute('style');
+        const main = document.querySelector('main');
+        const header = document.querySelector('.md-header');
+        const sidebar = document.querySelector('.md-sidebar');
+        
+        if (main) main.style.display = '';
+        if (header) header.style.display = '';
+        if (sidebar) sidebar.style.display = '';
+        
+        console.log('✅ Returned to normal view');
     }
 
     isActive() {
@@ -149,43 +247,75 @@ class CookingMode {
         return `
             <div class="cooking-mode-header">
                 <h1>${recipeName}</h1>
-                <button class="cooking-mode-exit">✕ Exit</button>
+                <button class="cooking-mode-exit" aria-label="Exit cooking mode">✕ Exit</button>
             </div>
             
             <div class="cooking-mode-progress">
                 <div class="cooking-mode-progress-text">
-                    Step <span id="current-step">1</span> of <span id="total-steps">${this.steps.length}</span>
+                    Step <span id="current-step-num">1</span> of <span id="total-steps-num">${this.steps.length}</span>
                 </div>
                 <div class="cooking-mode-progress-bar">
-                    <div class="cooking-mode-progress-fill" id="progress-fill"></div>
+                    <div class="cooking-mode-progress-fill" id="progress-fill-bar"></div>
                 </div>
             </div>
 
-            <div class="cooking-mode-step" id="step-display"></div>
+            <div class="cooking-mode-step" id="step-display-area">
+                <div class="cooking-mode-step-loading">Loading...</div>
+            </div>
 
             <div class="cooking-mode-nav">
-                <button class="cooking-mode-prev" id="prev-btn">⬅️ Previous</button>
-                <button class="cooking-mode-voice" id="voice-btn">🎤 Voice</button>
-                <button class="cooking-mode-next" id="next-btn">Next ➡️</button>
+                <button class="cooking-mode-prev" id="prev-step-btn" aria-label="Previous step">⬅️ Previous</button>
+                <button class="cooking-mode-voice" id="voice-toggle-btn" aria-label="Toggle voice control">🎤 Voice</button>
+                <button class="cooking-mode-next" id="next-step-btn" aria-label="Next step">Next ➡️</button>
             </div>
         `;
     }
 
     attachEventListeners() {
+        if (!this.container) return;
+
         // Exit button
-        this.container.querySelector('.cooking-mode-exit').onclick = () => this.exit();
+        const exitBtn = this.container.querySelector('.cooking-mode-exit');
+        if (exitBtn) {
+            exitBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.exit();
+            };
+        }
 
         // Navigation buttons
-        this.container.querySelector('#prev-btn').onclick = () => this.prevStep();
-        this.container.querySelector('#next-btn').onclick = () => this.nextStep();
-        this.container.querySelector('#voice-btn').onclick = () => this.toggleVoiceControl();
+        const prevBtn = this.container.querySelector('#prev-step-btn');
+        const nextBtn = this.container.querySelector('#next-step-btn');
+        const voiceBtn = this.container.querySelector('#voice-toggle-btn');
+
+        if (prevBtn) prevBtn.onclick = () => this.prevStep();
+        if (nextBtn) nextBtn.onclick = () => this.nextStep();
+        if (voiceBtn) voiceBtn.onclick = () => this.toggleVoiceControl();
+        
+        console.log('✅ Event listeners attached');
     }
 
     renderStep() {
-        if (!this.container) return;
+        if (!this.container) {
+            console.log('❌ Cannot render step - container missing');
+            return;
+        }
+
+        if (this.currentStep >= this.steps.length) {
+            console.log('❌ Invalid step index:', this.currentStep);
+            return;
+        }
 
         const step = this.steps[this.currentStep];
-        const stepDisplay = this.container.querySelector('#step-display');
+        const stepDisplay = this.container.querySelector('#step-display-area');
+
+        if (!stepDisplay) {
+            console.log('❌ Step display area not found');
+            return;
+        }
+
+        console.log(`📄 Rendering step ${this.currentStep + 1}/${this.steps.length}`);
 
         stepDisplay.innerHTML = `
             <div class="cooking-mode-step-title">${step.title}</div>
@@ -193,23 +323,33 @@ class CookingMode {
         `;
 
         // Update progress
-        this.container.querySelector('#current-step').textContent = this.currentStep + 1;
-        const progress = ((this.currentStep + 1) / this.steps.length) * 100;
-        this.container.querySelector('#progress-fill').style.width = `${progress}%`;
+        const currentNumEl = this.container.querySelector('#current-step-num');
+        const progressBar = this.container.querySelector('#progress-fill-bar');
+        
+        if (currentNumEl) currentNumEl.textContent = this.currentStep + 1;
+        
+        if (progressBar) {
+            const progress = ((this.currentStep + 1) / this.steps.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
 
         // Update button states
-        const prevBtn = this.container.querySelector('#prev-btn');
-        const nextBtn = this.container.querySelector('#next-btn');
+        const prevBtn = this.container.querySelector('#prev-step-btn');
+        const nextBtn = this.container.querySelector('#next-step-btn');
 
-        prevBtn.disabled = this.currentStep === 0;
-        nextBtn.disabled = this.currentStep === this.steps.length - 1;
-
-        if (nextBtn.disabled) {
-            nextBtn.textContent = '✓ Done';
-            nextBtn.onclick = () => this.exit();
-        } else {
-            nextBtn.textContent = 'Next ➡️';
-            nextBtn.onclick = () => this.nextStep();
+        if (prevBtn) prevBtn.disabled = this.currentStep === 0;
+        
+        if (nextBtn) {
+            const isLastStep = this.currentStep === this.steps.length - 1;
+            nextBtn.disabled = false;
+            
+            if (isLastStep) {
+                nextBtn.textContent = '✓ Done';
+                nextBtn.onclick = () => this.exit();
+            } else {
+                nextBtn.textContent = 'Next ➡️';
+                nextBtn.onclick = () => this.nextStep();
+            }
         }
     }
 
@@ -217,6 +357,9 @@ class CookingMode {
         if (this.currentStep < this.steps.length - 1) {
             this.currentStep++;
             this.renderStep();
+            console.log(`➡️ Advanced to step ${this.currentStep + 1}`);
+        } else {
+            console.log('ℹ️ Already at last step');
         }
     }
 
@@ -224,24 +367,31 @@ class CookingMode {
         if (this.currentStep > 0) {
             this.currentStep--;
             this.renderStep();
+            console.log(`⬅️ Went back to step ${this.currentStep + 1}`);
+        } else {
+            console.log('ℹ️ Already at first step');
         }
     }
 
     toggleVoiceControl() {
-        const voiceBtn = this.container?.querySelector('#voice-btn');
+        const voiceBtn = this.container?.querySelector('#voice-toggle-btn');
         if (!voiceBtn) return;
 
         if (voiceBtn.classList.contains('listening')) {
             // Stop listening
-            window.cookingVoice?.stop();
+            if (window.cookingVoice) window.cookingVoice.stop();
             voiceBtn.classList.remove('listening');
             voiceBtn.textContent = '🎤 Voice';
+            console.log('🎤 Voice control stopped');
         } else {
             // Start listening
             if (window.cookingVoice) {
                 window.cookingVoice.start();
                 voiceBtn.classList.add('listening');
                 voiceBtn.textContent = '🔴 Listening...';
+                console.log('🎤 Voice control started');
+            } else {
+                console.log('❌ Voice control not available');
             }
         }
     }
@@ -252,8 +402,10 @@ class CookingMode {
                 this.wakeLock = await navigator.wakeLock.request('screen');
                 console.log('✅ Screen wake lock active');
             } catch (err) {
-                console.warn('Wake lock failed:', err);
+                console.warn('⚠️ Wake lock failed:', err.message);
             }
+        } else {
+            console.log('ℹ️ Wake Lock API not supported');
         }
     }
 
@@ -267,6 +419,10 @@ class CookingMode {
 }
 
 // Initialize on page load
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        window.cookingMode = new CookingMode();
+    });
+} else {
     window.cookingMode = new CookingMode();
-});
+}
