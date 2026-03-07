@@ -13,7 +13,7 @@ from notion_client import Client
 
 # Notion credentials (from environment variables)
 NOTION_TOKEN = os.getenv("NOTION_TOKEN", "")
-RECIPES_DB_ID = os.getenv("RECIPES_DB_ID", "4bb14b36-2ce5-4685-8150-790fdc0bf5a4")
+RECIPES_DB_ID = os.getenv("RECIPES_DB_ID", "7f9c9a7b-a17a-49db-abb4-8ac16da7e187")  # Updated 2026-03-07
 
 if not NOTION_TOKEN:
     print("❌ NOTION_TOKEN environment variable not set")
@@ -171,11 +171,21 @@ def fetch_all_recipes():
     print("Fetching recipes from Notion...")
     
     try:
-        results = notion.data_sources.query(data_source_id=RECIPES_DB_ID)
+        # Use search instead of query (works with current permissions)
+        search_response = notion.search(
+            filter={"property": "object", "value": "page"}
+        )
+        
+        # Filter for pages in our database
+        all_pages = search_response.get("results", [])
+        db_pages = [p for p in all_pages if p.get("parent", {}).get("database_id") == RECIPES_DB_ID]
+        
         recipes = []
         
-        for page in results.get("results", []):
-            props = page["properties"]
+        for page in db_pages:
+            # Get full page details
+            page_details = notion.pages.retrieve(page_id=page["id"])
+            props = page_details["properties"]
             
             recipe_data = {
                 "id": page["id"],
@@ -238,9 +248,11 @@ def write_recipe_files(recipes):
             print(f"  ✅ {recipe['name']}")
             
             # Add to index
-            cook_time_icon = "⚡" if "quick" in recipe["cook_time"].lower() else "🕐"
-            cost_icon = "💰" if recipe["cost_per_serving"] > 5 else "💵"
-            index_content += f"- [{recipe['name']}]({safe_filename(recipe['name'])}.md) {cook_time_icon} {recipe['cook_time']} {cost_icon} ${recipe['cost_per_serving']:.2f}\n"
+            cook_time = recipe["cook_time"] or "Not specified"
+            cook_time_icon = "⚡" if cook_time and "quick" in cook_time.lower() else "🕐"
+            cost = recipe["cost_per_serving"] or 0
+            cost_icon = "💰" if cost > 5 else "💵"
+            index_content += f"- [{recipe['name']}]({safe_filename(recipe['name'])}.md) {cook_time_icon} {cook_time} {cost_icon} ${cost:.2f}\n"
         
         # Write cuisine index
         (cuisine_dir / "index.md").write_text(index_content)
@@ -258,14 +270,15 @@ def generate_indexes():
     quick_dir = RECIPES_DIR / "quick"
     quick_dir.mkdir(parents=True, exist_ok=True)
     
-    quick_recipes = [r for r in recipes if "quick" in r["cook_time"].lower()]
+    quick_recipes = [r for r in recipes if r["cook_time"] and "quick" in r["cook_time"].lower()]
     quick_content = "# Quick Meals (<30 min)\n\n"
     quick_content += f"Perfect for busy weeknights! Found {len(quick_recipes)} quick recipes.\n\n"
     
     for recipe in quick_recipes:
         cuisine = recipe["cuisine"] or "Uncategorized"
         filename = safe_filename(recipe["name"])
-        quick_content += f"- [{recipe['name']}](../{safe_filename(cuisine)}/{filename}.md) - {cuisine} • ${recipe['cost_per_serving']:.2f}\n"
+        cost = recipe['cost_per_serving'] or 0
+        quick_content += f"- [{recipe['name']}](../{safe_filename(cuisine)}/{filename}.md) - {cuisine} • ${cost:.2f}\n"
     
     (quick_dir / "index.md").write_text(quick_content)
     
@@ -280,7 +293,8 @@ def generate_indexes():
     for recipe in soccer_recipes:
         cuisine = recipe["cuisine"] or "Uncategorized"
         filename = safe_filename(recipe["name"])
-        soccer_content += f"- [{recipe['name']}](../{safe_filename(cuisine)}/{filename}.md) - {recipe['cook_time']} • {cuisine}\n"
+        cook_time_display = recipe["cook_time"] or "Not specified"
+        soccer_content += f"- [{recipe['name']}](../{safe_filename(cuisine)}/{filename}.md) - {cook_time_display} • {cuisine}\n"
     
     (soccer_dir / "index.md").write_text(soccer_content)
     
