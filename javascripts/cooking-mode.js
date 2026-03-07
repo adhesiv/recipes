@@ -66,10 +66,10 @@ class CookingMode {
     extractSteps() {
         console.log('🔍 Extracting steps...');
         
-        // Find the "Steps" heading
+        // Find the "Steps" heading (MkDocs adds ¶ symbol to headings)
         const headings = Array.from(document.querySelectorAll('h2, h3'));
         const stepsHeading = headings.find(h => 
-            h.textContent.match(/^steps$/i)
+            h.textContent.match(/^steps[¶\s]*$/i)
         );
         
         if (!stepsHeading) {
