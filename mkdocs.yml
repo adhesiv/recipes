@@ -45,8 +45,8 @@ extra_css:
   - stylesheets/cooking-mode.css
 
 extra_javascript:
-  - javascripts/cooking-mode.js
-  - javascripts/voice-control.js
+  - javascripts/cooking-mode.js?v=20260307-1
+  - javascripts/voice-control.js?v=20260307-1
 
 plugins:
   - search
